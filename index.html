@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Original word Bible</title>
+<meta name="description" content="Read 32 English Bible translations and click any word to see the Hebrew, Aramaic or Greek behind it, what it can mean, and how other translators put it.">
+<meta property="og:type" content="website"><meta property="og:title" content="Original word Bible"><meta property="og:description" content="Read 32 English Bible translations and click any word to see the Hebrew, Aramaic or Greek behind it, what it can mean, and how other translators put it."><meta property="og:image" content="https://bible.worra.me/share.png"><meta property="og:url" content="https://bible.worra.me/"><link rel="canonical" href="https://bible.worra.me/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#430f30">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#190b14);--ink:light-dark(#1d1119,#efe6ec);--soft:light-dark(#6b5863,#b8a3b0);--line:light-dark(#e4dae0,#3d2433);--hit:light-dark(#f7dc82,#6d5312);--hov:light-dark(#f3e9ef,#331a29);
+--vel:#430f30;--vel2:#5a1c43;--vel3:#743059;--sil:#f1edf2;--dim:#d3b9c8;--gold:#f0c95a;
+--ui:"Alegreya Sans",system-ui,sans-serif;--read:"Gentium Book Plus","Gentium Plus",Georgia,serif;--orig:"Gentium Book Plus","Noto Serif Hebrew","SBL Hebrew","Times New Roman",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--ui);overflow:hidden;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(340px,430px)}
+button,select,input{font:500 16px var(--ui);color:inherit;min-height:44px;border-radius:4px}
+button{cursor:pointer;border:0;background:none;padding:0 12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+a{color:inherit}h1,h2,h3,p{margin:0}
+[lang=he],[lang=grc]{font-family:var(--orig)}[lang=he]{direction:rtl;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{grid-column:1/-1;background:var(--vel);color:var(--sil);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px max(16px,2vw)}
+header h1{font:700 23px/1.1 var(--read);margin-right:auto}
+header select,header input,header button{background:var(--vel2);border:1px solid var(--vel3);color:var(--sil);padding:0 10px}
+header option,header optgroup{background:#430f30;color:#f1edf2}
+#ver,#ver2{width:210px}#q{width:200px}#q::placeholder{color:var(--dim)}form{display:flex;gap:6px}
+#go{background:var(--gold);color:#2b0a1f;border-color:var(--gold);font-weight:700}
+label.v{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:899px){header{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}header h1{grid-column:1/3;font-size:20px;margin:0}form{grid-column:3/5}#ver,#ver2,#q{width:100%}#q{flex:1}}
+@media(max-width:600px){header{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}header h1{position:absolute;clip-path:inset(50%)}form{grid-column:1/3}}
+</style>
+<header>
+<h1>Original word Bible</h1>
+<label class="v" for="book">Book</label><select id="book"></select>
+<label class="v" for="chap">Chapter</label><select id="chap"></select>
+<label class="v" for="ver">Translation</label><select id="ver"></select>
+<label class="v" for="ver2">Second translation</label><select id="ver2"></select>
+<form id="sf"><label class="v" for="q">Search or go to a verse</label><input id="q" type="search" placeholder="mercy, John 3:16, H2617" autocomplete="off"><button id="go">Search</button></form>
+</header>
+<style>
+main{overflow-y:auto;overscroll-behavior:contain;padding:clamp(18px,3vw,40px) max(16px,4vw) 60px}
+main>*{max-width:76ch;margin-inline:auto}main.two>*{max-width:1100px}
+.top{display:flex;align-items:center;gap:6px;margin-bottom:4px}.top h2{font:700 clamp(32px,4.4vw,46px)/1.05 var(--read);margin-right:auto;text-wrap:balance}
+.top button{border:1px solid var(--line);min-width:44px}.top button:hover{background:var(--hov)}
+.sub{color:var(--soft);margin-bottom:18px}
+.vs{display:grid;grid-template-columns:46px minmax(0,1fr);margin-bottom:3px}.two .vs{grid-template-columns:46px minmax(0,1fr) minmax(0,1fr);column-gap:22px;border-bottom:1px solid var(--line);padding-block:6px}
+.vs p{font:var(--fs,20px)/1.68 var(--read);padding-top:2px}
+.n{font-weight:700;color:var(--soft);padding:0;min-height:34px;height:38px;text-align:left;font-size:15px}.n:hover{color:var(--ink);text-decoration:underline}
+.vs.on{background:var(--hov);box-shadow:-10px 0 0 var(--hov),10px 0 0 var(--hov)}
+.w{cursor:pointer;border-radius:3px}.w:hover{background:var(--hov);box-shadow:0 2px 0 var(--soft)}.w.hl{background:var(--hit)}.w.cur{box-shadow:0 3px 0 var(--ink)}.w.sw{background:var(--vel);color:var(--gold);padding:0 5px}
+.msg{padding:26px 0;color:var(--soft);font-size:19px}.bar{height:6px;background:var(--line);margin-top:10px}.bar i{display:block;height:100%;background:var(--gold)}
+.res{display:block;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line);font:18px/1.5 var(--read);border-radius:0}.res b{font:700 16px var(--ui);display:block}.res:hover{background:var(--hov)}.res mark{background:var(--hit);color:inherit}
+.more{border:1px solid var(--line);margin-top:14px}
+details.about{margin-top:56px;border-top:3px solid var(--vel);padding-top:6px}details.about summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}details.about p,details.about li{margin:0 0 10px}details.about ul{padding-left:20px}details.about h3{font-size:18px;margin:16px 0 4px}
+@media(max-width:600px){.vs,.two .vs{grid-template-columns:32px minmax(0,1fr)}.two .vs p+p{grid-column:2;color:var(--soft);font-size:calc(var(--fs,20px) - 2px)}}
+</style>
+<main id="main" tabindex="-1"><div id="read"><p class="msg">Opening the text…</p></div>
+<details class="about"><summary>Where all this comes from, and how far to trust it</summary>
+<h3>The original text</h3>
+<p>Old Testament words are the Hebrew and Aramaic of the Leningrad Codex, the oldest complete Hebrew Bible (about 1008 AD), including the scribes' marginal readings. New Testament words are the Greek of the main scholarly and traditional editions together, so you can see where they differ. Nobody has the authors' own manuscripts. These are the closest complete texts we have.</p>
+<h3>How English words are matched</h3>
+<p>The Berean Standard Bible and Young's Literal Translation were matched by human editors, with some links corrected here by computer. In every other translation a computer matched the words after learning from those two. On Young's verses it hadn't been trained to match, it agreed with the human editors on about 9 words in 10. Little words like "the", "is" and "of" go wrong most. If a match looks odd, click the verse number to see every original word in order.</p>
+<h3>Reading the meanings</h3>
+<p>A word's list of meanings is a range, not a menu. Context picks one, and a root doesn't always tell you what a word came to mean. The swap button is there to help you think, not to make a new translation.</p>
+<h3>Which translations are here</h3>
+<p>Every free-to-share English version I could get hold of. The NIV, ESV, NLT, NASB, NKJV, CSB, NRSV and The Message are under copyright, and their publishers haven't cleared them for use here. Verse numbers follow the King James. The Douay-Rheims, Catholic Public Domain, Wycliffe and Jewish Publication Society versions number some verses differently, so they've been lined up by computer. The Apocrypha and the Greek additions to Daniel and Esther aren't included.</p>
+<h3>Credits</h3>
+<ul><li>Hebrew and Greek texts, glosses, grammar and brief lexicons: Tyndale House, Cambridge and <a href="https://www.stepbible.org">STEPBible.org</a> (CC BY 4.0), from <a href="https://stepbible.github.io/STEPBible-Data/">STEPBible-Data</a>. Reformatted, and psalm titles joined to verse 1.</li>
+<li>Hand-made word alignments: <a href="https://github.com/Clear-Bible/Alignments">Clear Bible, Biblica and Berean Bible</a> (CC BY 4.0), moved onto the texts above.</li>
+<li>Translations: <a href="https://github.com/scrollmapper/bible_databases">scrollmapper/bible_databases</a>, and the World English Bible from <a href="https://www.npmjs.com/package/world-english-bible">npm</a>.</li>
+<li>Strong's dictionaries (1890): <a href="https://github.com/openscriptures/strongs">Open Scriptures</a>.</li>
+<li>Scripture quotations marked (<a href="http://lexhamenglishbible.com">LEB</a>) are from the <a href="http://lexhamenglishbible.com">Lexham English Bible</a>. Copyright 2012 <a href="https://www.logos.com">Logos Bible Software</a>. Lexham is a registered trademark of Logos Bible Software.</li>
+<li>Jubilee Bible 2000, copyright 2013, 2020, translated and edited by Russell M. Stendal. The American King James Version is also copyrighted. Both are here for non-commercial use.</li>
+<li>Fonts: Alegreya Sans, Gentium Book Plus and Noto Serif Hebrew, under the SIL Open Font License.</li>
+<li>This site sets no cookies. It remembers your place and translation in your own browser only.</li></ul>
+</details></main>
+<style>
+aside{background:var(--vel);color:var(--sil);overflow-y:auto;overscroll-behavior:contain;padding:22px 24px 50px;border-left:1px solid var(--vel3)}
+aside .ref{color:var(--dim);display:flex;align-items:center;justify-content:space-between;gap:8px}
+aside .big{font-size:clamp(46px,5vw,64px);line-height:1.35;color:var(--gold);display:block;overflow-wrap:anywhere;text-align:left}
+aside .tr{font:italic 21px var(--read)}aside .here{font:700 25px/1.25 var(--read);margin:8px 0 4px}
+aside section{border-top:1px solid var(--vel3);margin-top:18px;padding-top:14px}aside h3{font:700 18px/1.3 var(--ui);margin-bottom:8px}
+aside button{border:1px solid var(--vel3);background:var(--vel2)}aside button:hover{background:var(--vel3)}
+.small{color:var(--dim);font-size:15.5px}.note{background:var(--gold);color:#2b0a1f;padding:9px 12px;margin-top:12px;border-radius:4px}
+.pc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline}.pc [lang]{font-size:24px;color:var(--gold)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:100%;text-align:left;padding:5px 10px;margin-bottom:5px;background:linear-gradient(90deg,var(--vel3) var(--p),transparent 0) var(--vel2)!important}
+.r:hover{border-color:var(--gold)}.r span{color:var(--sil)}
+.def div{padding-left:calc(var(--l)*16px);margin-bottom:3px}.alt{margin-top:12px}.alt summary::before{content:'+';font-size:22px;margin-right:8px;color:var(--gold)}.alt[open] summary::before{content:'−'}.alt summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:0 10px;font-size:15px}
+.il{display:flex;flex-wrap:wrap;gap:6px}.il button{padding:6px 10px;text-align:center;line-height:1.25;max-width:100%}.il [lang]{display:block;font-size:25px;line-height:1.5;color:var(--gold)}.il i{display:block;font-size:14px;color:var(--dim)}.il span{display:block;font-size:15px;white-space:normal}.il .k{border-style:dashed}
+.cmp{margin-bottom:11px}.cmp b{display:block;font-size:14.5px;color:var(--dim)}.cmp p{font:17px/1.5 var(--read)}.cmp mark{background:none;color:var(--gold);font-weight:700}
+.x{display:none}.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+@media(max-width:899px){body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}aside{max-height:46vh;padding:14px 16px 30px;border:0}aside .big{font-size:44px;line-height:1.3}aside.off{display:none}.x{display:block}}
+</style>
+<aside id="side" aria-live="polite" aria-label="Original word"><p class="small">Click any word to see what's behind it.</p></aside>
+<script>
+{
+const M={"vc":[[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26],[22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38],[17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34],[54,34,51,49,31,27,89,26,23,36,35,16,33,45,41,50,13,32,22,29,35,41,30,25,18,65,23,31,40,16,54,42,56,29,34,13],[46,37,29,49,33,25,26,20,29,22,32,32,18,29,23,22,20,22,21,20,23,30,25,22,19,19,26,68,29,20,30,52,29,12],[18,24,17,24,15,27,26,35,27,43,23,24,33,15,63,10,18,28,51,9,45,34,16,33],[36,23,31,24,31,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,25],[22,23,18,22],[28,36,21,22,12,21,17,22,27,27,15,25,23,52,35,23,58,30,24,42,15,23,29,22,44,25,12,25,11,31,13],[27,32,39,12,25,23,29,18,13,19,27,31,39,33,37,23,29,33,43,26,22,51,39,25],[53,46,28,34,18,38,51,66,28,29,43,33,34,31,34,34,24,46,21,43,29,53],[18,25,27,44,27,33,20,29,37,36,21,21,25,29,38,20,41,37,37,21,26,20,37,20,30],[54,55,24,43,26,81,40,40,44,14,47,40,14,17,29,43,27,17,19,8,30,19,32,31,31,32,34,21,30],[17,18,17,22,14,42,22,18,31,19,23,16,22,15,19,14,19,34,11,37,20,12,21,27,28,23,9,27,36,27,21,33,25,33,27,23],[11,70,13,24,17,22,28,36,15,44],[11,20,32,23,19,19,73,18,38,39,36,47,31],[22,23,15,17,14,14,10,17,32,3],[22,13,26,21,27,30,21,22,35,22,20,25,28,22,35,22,16,21,29,29,34,30,17,25,6,14,23,28,25,31,40,22,33,37,16,33,24,41,30,24,34,17],[6,12,8,8,12,10,17,9,20,18,7,8,6,7,5,11,15,50,14,9,13,31,6,10,22,12,14,9,11,12,24,11,22,22,28,12,40,22,13,17,13,11,5,26,17,11,9,14,20,23,19,9,6,7,23,13,11,11,17,12,8,12,11,10,13,20,7,35,36,5,24,20,28,23,10,12,20,72,13,19,16,8,18,12,13,17,7,18,52,17,16,15,5,23,11,13,12,9,9,5,8,28,22,35,45,48,43,13,31,7,10,10,9,8,18,19,2,29,176,7,8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,26,9,8,24,13,10,7,12,15,21,10,20,14,9,6],[33,22,35,27,23,35,27,36,18,32,31,28,25,35,33,33,28,24,29,30,31,29,35,34,28,28,27,28,27,33,31],[18,26,22,16,20,12,29,17,18,20,10,14],[17,17,11,16,16,13,13,14],[31,22,26,6,30,13,25,22,21,34,16,6,22,32,9,14,14,7,25,6,17,25,18,23,12,21,13,29,24,33,9,20,24,17,10,22,38,22,8,31,29,25,28,28,25,13,15,22,26,11,23,15,12,17,13,12,21,14,21,22,11,12,19,12,25,24],[19,37,25,31,31,30,34,22,26,25,23,17,27,22,21,21,27,23,15,18,14,30,40,10,38,24,22,17,32,24,40,44,26,22,19,32,21,28,18,16,18,22,13,30,5,28,7,47,39,46,64,34],[22,22,66,22,22],[28,10,27,17,17,14,27,18,11,22,25,28,23,23,8,63,24,32,14,49,32,31,49,27,17,21,36,26,21,26,18,32,33,31,15,38,28,23,29,49,26,20,27,31,25,24,23,35],[21,49,30,37,31,28,28,27,27,21,45,13],[11,23,5,19,15,11,16,14,17,15,12,14,16,9],[20,32,21],[15,16,15,13,27,14,17,14,15],[21],[17,10,10,11],[16,13,12,13,15,16,20],[15,13,19],[17,20,19],[18,15,20],[15,23],[21,13,10,14,11,15,14,23,17,12,17,14,9,21],[14,17,18,6],[25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20],[45,28,35,41,43,56,37,38,50,52,33,44,37,72,47,20],[80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53],[51,25,36,54,47,71,53,59,41,42,57,50,38,31,27,33,26,40,42,31,25],[26,47,26,37,42,15,60,40,43,48,30,25,52,28,41,40,34,28,41,38,40,30,35,27,27,32,44,31],[32,29,31,25,21,23,25,39,33,21,36,21,14,23,33,27],[31,16,23,21,13,20,40,13,27,33,34,31,13,40,58,24],[24,17,18,18,21,18,16,24,15,18,33,21,14],[24,21,29,31,26,18],[23,22,21,32,33,24],[30,30,21,23],[29,23,25,18],[10,20,13,18,28],[12,17,18],[20,15,16,16,25,21],[18,26,17,22],[16,15,15],[25],[14,18,19,16,14,20,28,13,28,39,40,29,25],[27,26,18,17,20],[25,25,22,19,14],[21,22,18],[10,29,24,21,21],[13],[14],[25],[20,29,22,11,14,17,17,13,21,11,19,17,18,20,8,21,18,24,21,15,27,21]],"os":[0,1325,2605,3940,5241,6427,7486,8555,9675,10965,12098,13558,15607,17686,19003,20074,21314,22451,23701,25064,26382,27627,28972,30400],"have":{"ACV":[0,1,2,3,4,5,6,7],"AKJV":[0,1,2,3,4,5,6,7],"ASV":[0,1,2,3,4,5,6,7],"Anderson":[6,7],"BBE":[0,1,2,3,4,5,6,7],"BSB":[0,1,2,3,4,5,6,7],"CPDV":[0,1,2,3,4,5,6,7],"DRC":[0,1,2,3,4,5,6,7],"Darby":[0,1,2,3,4,5,6,7],"Geneva1599":[0,1,2,3,4,5,6,7],"Haweis":[6,7],"JPS":[0,1,2,3,4,5],"Jubilee2000":[0,1,2,3,4,5,6,7],"KJV":[0,1,2,3,4,5,6,7],"KJVPCE":[0,1,2,3,4,5,6,7],"LEB":[0,1,2,3,4,5,6,7],"NHEB":[0,1,2,3,4,5,6,7],"NHEBJE":[0,1,2,3,4,5,6,7],"NHEBME":[0,1,2,3,4,5,6,7],"Noyes":[3,4,5,6,7],"OEB":[3,6,7],"RLT":[0,1,2,3,4,5,6,7],"RNKJV":[0,1,2,3,4,5,6,7],"RWebster":[0,1,2,3,4,5,6,7],"Rotherham":[0,1,2,3,4,5,6,7],"Twenty":[6,7],"Tyndale":[0,6,7],"UKJV":[0,1,2,3,4,5,6,7],"Webster":[0,1,2,3,4,5,6,7],"Wycliffe":[0,1,2,3,4,5,6,7],"YLT":[0,1,2,3,4,5,6,7],"WEB":[0,1,2,3,4,5,6,7]},"part":[0,5,10,17,22,25,39,44],"n":{"ACV":[23145,7957],"AKJV":[23145,7957],"ASV":[23145,7941],"Anderson":[0,7946],"BBE":[23145,7941],"BSB":[23145,7941],"CPDV":[23005,7925],"DRC":[23031,7929],"Darby":[23145,7954],"Geneva1599":[23111,7952],"Haweis":[0,7957],"JPS":[23114,0],"Jubilee2000":[23145,7957],"KJV":[23145,7957],"KJVPCE":[23142,7956],"LEB":[23144,7938],"NHEB":[23145,7951],"NHEBJE":[23145,7951],"NHEBME":[23145,7951],"Noyes":[10274,7938],"OEB":[2411,7937],"RLT":[23145,7957],"RNKJV":[23145,7957],"RWebster":[23145,7957],"Rotherham":[23145,7941],"Twenty":[0,7940],"Tyndale":[1532,6356],"UKJV":[23145,7957],"Webster":[23145,7957],"Wycliffe":[22992,7915],"YLT":[23145,7957],"WEB":[23145,7955]}};
+const BK='Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 Samuel,1 Kings,2 Kings,1 Chronicles,2 Chronicles,Ezra,Nehemiah,Esther,Job,Psalms,Proverbs,Ecclesiastes,Song of Solomon,Isaiah,Jeremiah,Lamentations,Ezekiel,Daniel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,Matthew,Mark,Luke,John,Acts,Romans,1 Corinthians,2 Corinthians,Galatians,Ephesians,Philippians,Colossians,1 Thessalonians,2 Thessalonians,1 Timothy,2 Timothy,Titus,Philemon,Hebrews,James,1 Peter,2 Peter,1 John,2 John,3 John,Jude,Revelation'.split(',');
+const SH='gen exo lev num deu jos jdg rut 1sa 2sa 1ki 2ki 1ch 2ch ezr neh est job psa pro ecc sng isa jer lam ezk dan hos jol amo oba jon mic nam hab zep hag zec mal mat mrk luk jhn act rom 1co 2co gal eph php col 1th 2th 1ti 2ti tit phm heb jas 1pe 2pe 1jn 2jn 3jn jud rev'.split(' ');
+const VG=[['Modern English',[['BSB','Berean Standard Bible','2023'],['WEB','World English Bible','2000s'],['LEB','Lexham English Bible','2012'],['NHEB','New Heart English Bible','2010s'],['NHEBJE','New Heart, Jehovah edition','2010s'],['NHEBME','New Heart, Messianic edition','2010s'],['CPDV','Catholic Public Domain Version','2009'],['ACV','A Conservative Version','2005'],['OEB','Open English Bible','2010s'],['BBE','Bible in Basic English','1949']]],
+['Literal and study',[['YLT',"Young's Literal Translation",'1898'],['Rotherham','Emphasised Bible (Rotherham)','1902'],['Darby','Darby Bible','1890'],['ASV','American Standard Version','1901'],['RLT','Revised Literal Translation','2018']]],
+['King James family',[['KJV','King James Version','1769 text'],['KJVPCE','King James, Pure Cambridge','c. 1900'],['AKJV','American King James','1999'],['UKJV','Updated King James','2000'],['RNKJV','Restored Name King James',''],['Jubilee2000','Jubilee Bible','2000'],['Webster','Webster Bible','1833'],['RWebster','Revised Webster','1833 base']]],
+['Historic',[['Wycliffe','Wycliffe Bible','c. 1395'],['Tyndale','Tyndale Bible','1525–30'],['Geneva1599','Geneva Bible','1599'],['DRC','Douay-Rheims, Challoner','1752'],['Haweis','Haweis New Testament','1795'],['Anderson','Anderson New Testament','1864'],['Noyes','Noyes Translation','1869'],['Twenty','Twentieth Century New Testament','1904'],['JPS','Jewish Publication Society','1917']]]];
+const VN={};VG.forEach(g=>g[1].forEach(v=>VN[v[0]]=v));const ALL=VG.flatMap(g=>g[1].map(v=>v[0]));
+const CORE=['BSB','KJV','YLT','LEB','DRC','BBE','JPS','Wycliffe','Twenty'];
+const TOK=/[Gg]-d\b|\d+(?:,\d{3})*|[A-Za-z\u00c0-\u024f\u05d0-\u05ea]+(?:['’][A-Za-z\u00c0-\u024f]+)*/g;
+const A='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const S0=[];{let n=0;M.vc.forEach((b,i)=>{S0[i]=b.map(c=>{const s=n;n+=c;return s})})}
+const refOf=i=>{let b=65;while(S0[b][0]>i)b--;let c=S0[b].length-1;while(S0[b][c]>i)c--;return[b,c,i-S0[b][c]]};
+const rn=i=>{const[b,c,v]=refOf(i);return`${b===18?'Psalm':BK[b]} ${c+1}:${v+1}`};
+const partOf=b=>{let p=7;while(M.part[p]>b)p--;return p};
+let st={b:42,c:0,ver:'BSB',ver2:'',sel:null,fs:20,swap:null};
+try{Object.assign(st,JSON.parse(localStorage.getItem('owb')||'{}'),{sel:null,swap:null})}catch(e){}
+if(!VN[st.ver])st.ver='BSB';if(!VN[st.ver2])st.ver2='';
+const save=()=>{try{localStorage.setItem('owb',JSON.stringify({b:st.b,c:st.c,ver:st.ver,ver2:st.ver2,fs:st.fs}))}catch(e){}};
+
+// Files hold one record per line, so a chapter can show as soon as its lines arrive.
+const F={},fn=v=>({Geneva1599:'gen',Jubilee2000:'jub'})[v]||v.toLowerCase();
+function file(n){if(F[n])return F[n];const f=F[n]={m:new Map(),done:false,err:null,bytes:0,w:[]};
+ const wake=()=>{f.w=f.w.filter(([t,r])=>!(f.done||f.m.has(t))||(r(),false))};
+ (async()=>{try{const r=await fetch(n+'.json');if(!r.ok)throw Error(r.status);const rd=r.body.getReader(),d=new TextDecoder();let buf='';
+  for(;;){const{done,value}=await rd.read();if(value){f.bytes+=value.length;buf+=d.decode(value,{stream:true})}
+   const L=buf.split('\n');buf=done?'':L.pop();for(let l of L){l=l.trim();if(l.length<3)continue;if(l.endsWith(','))l=l.slice(0,-1);const x=JSON.parse(l);f.m.set(x[0],x)}
+   wake();if(done)break}}catch(e){f.err=e}
+  f.done=true;wake();if(f.err)delete F[n]})();
+ f.need=t=>f.done||f.m.has(t)?Promise.resolve():new Promise(r=>f.w.push([t,r]));return f}
+const tf=(v,b)=>{const p=partOf(b);return M.have[v].includes(p)?file(fn(v)+p):null};
+async function verse(v,i){const f=tf(v,refOf(i)[0]);if(!f)return null;const last=lastIn(v,i);await f.need(i);if(f.err)throw f.err;return f.m.get(i)||null}
+const lastIn=(v,i)=>i;
+async function orig(i){let n=M.os.length-1;while(M.os[n]>i)n--;const f=file('o'+n);await f.need(i);if(f.err)throw f.err;return f.m.get(i)[1].map(s=>{const[t,r,g,s1,ss,m,k]=s.split('|');return{t:t.replace(/\//g,''),tp:t.split('/'),r:r.replace(/[\/]/g,'').trim(),g,s:s1,ss,m,k}})}
+const base=s=>s.match(/^[HG]\d+/)[0];
+async function lex(s){const b=base(s),f=file(b[0].toLowerCase()+b.slice(1,-3).padStart(2,'0'));await f.need(b);if(f.err)throw f.err;return f.m.get(b)}
+let MO;const morph=async()=>MO||(MO=await fetch('morph.json').then(r=>r.json()).catch(()=>({})));
+const lang=s=>s[0]==='H'?'he':'grc';
+const gl=g=>g.replace(/\//g,'').replace(/<obj\.>/g,'(object marker)').replace(/<([^>]*)>/g,'$1').replace(/\s+/g,' ').trim();
+
+// Reader
+const body=(rec,v)=>{let j=0,p=0,o='';const t=rec[1],a=rec[2];for(const m of t.matchAll(TOK)){o+=E(t.slice(p,m.index));const k=A.indexOf(a[j]||'0');o+=`<span class="w" data-v="${v}" data-i="${rec[0]}" data-j="${j}" data-k="${k}">${E(m[0])}</span>`;p=m.index+m[0].length;j++}return o+E(t.slice(p))};
+let run=0;
+async function show(scroll){const me=++run,{b,c,ver,ver2}=st,s=S0[b][c],n=M.vc[b][c],R=$('read');$('main').classList.toggle('two',!!ver2);
+ $('book').value=b;$('chap').innerHTML=M.vc[b].map((_,i)=>`<option value="${i}">${i+1}</option>`).join('');$('chap').value=c;$('ver').value=ver;$('ver2').value=ver2;document.title=(b===18?'Psalm':BK[b])+' '+(c+1)+' · Original word Bible';save();
+ document.documentElement.style.setProperty('--fs',st.fs+'px');
+ const head=`<div class="top"><h2>${b===18?'Psalm':BK[b]} ${c+1}</h2><button data-a="prev" aria-label="Previous chapter">‹</button><button data-a="next" aria-label="Next chapter">›</button><button data-a="less" aria-label="Smaller text">A−</button><button data-a="plus" aria-label="Bigger text">A+</button></div><p class="sub">${E(VN[ver][1])}${ver2?' beside '+E(VN[ver2][1]):''}. Click a word for the original, or a verse number for the whole verse.</p>`;
+ const vs=[ver,...(ver2?[ver2]:[])],fs=vs.map(v=>tf(v,b));
+ if(fs.some(f=>f&&!f.done&&!f.m.has(s+n-1)))R.innerHTML=head+'<p class="msg">Opening the text… <span id="kb"></span></p>';
+ const tick=setInterval(()=>{const k=$('kb');if(k)k.textContent=(fs.reduce((t,f)=>t+(f?f.bytes:0),0)/1e6).toFixed(1)+' MB read'},150);
+ await Promise.all(fs.map(async f=>{if(f)for(let i=s+n-1;i>=s;i--){await f.need(i);break}}));clearInterval(tick);if(me!==run)return;
+ if(fs.some(f=>f&&f.err)){R.innerHTML=head+'<p class="msg">That text didn\'t load. Check your connection and try again.</p><button class="more" data-a="retry">Try again</button>';return}
+ const cols=vs.map((v,x)=>i=>{const r=fs[x]&&fs[x].m.get(i);return r?body(r,v):''});
+ let any=false,h='';for(let i=s;i<s+n;i++){const t=cols.map(f=>f(i));if(t[0])any=true;if(t.some(Boolean))h+=`<div class="vs" id="v${i}"><button class="n" data-n="${i}" aria-label="Verse ${i-s+1}, show every original word">${i-s+1}</button>${t.map(x=>`<p>${x||'<span class="small">Not in this version</span>'}</p>`).join('')}</div>`}
+ R.innerHTML=head+(any?'':`<p class="msg">The ${E(VN[ver][1])} doesn't have this chapter. Pick another translation above.</p>`)+h;
+ if(scroll!=null&&$('v'+scroll))$('v'+scroll).scrollIntoView({block:'center'});else if(scroll!==undefined||!st.sel)$('main').scrollTop=0;mark()}
+function mark(){document.querySelectorAll('.w.hl,.w.cur,.vs.on').forEach(e=>e.classList.remove('hl','cur','on'));const s=st.sel;if(!s)return;const v=$('v'+s.i);if(!v)return;
+ if(s.k==null){v.classList.add('on');return}
+ v.querySelectorAll('.w').forEach(e=>{if(s.k&&+e.dataset.k===s.k)e.classList.add('hl');if(s.j===+e.dataset.j&&s.v===e.dataset.v)e.classList.add('cur')})}
+const hash=(i,v)=>{const[b,c,x]=refOf(i),h='#'+SH[b]+'-'+(c+1),same=location.hash===h||location.hash.startsWith(h+'-');history[same||!location.hash?'replaceState':'pushState'](null,'',h+(v?'-'+(x+1):''))};
+
+// Panel
+let sr=0;const side=$('side');const close='<button class="x" data-a="close">Close</button>';
+const put=h=>{side.innerHTML=h;side.scrollTop=0;side.classList.remove('off')};
+const lines=d=>d.split('\n').map(l=>{l=l.trim();const m=l.match(/^(\d+[a-z]?\d*[a-z]?\d*)\)/),n=m?m[1].match(/\d+|[a-z]/g).length-1:/^\([a-z]\)/.test(l)?1:0;return l?`<div style="--l:${n}">${E(l)}</div>`:''}).join('');
+const DEF=(e)=>`<div class="def">${lines(e[4])}</div>`;
+function status(w){if(w.s[0]==='H'){if(/^Q/.test(w.k))return'The scribes wrote one word here and noted another to read aloud. This is the one they said to read.';if(/^X/.test(w.k))return'Missing from the Leningrad Codex. Restored from the ancient Greek translation.';if(/^R/.test(w.k))return'Missing from the Leningrad Codex. Restored from a parallel passage.';return''}
+ const k=w.k.replace('T','');if(/^[Kk]/.test(k))return'This word is in the later traditional Greek text behind the King James, not in the oldest manuscripts.';if(/^[Oo]/.test(k)||k[0]==='(')return'This word is only in some editions. Most translations leave it out.';if(/^[Nn](\([Oo]\)|[Oo])?$/.test(k))return'This word is in the oldest manuscripts, not in the traditional text behind the King James.';if(/K\)/.test(k))return'The traditional text behind the King James has different wording here.';return''}
+async function word(sel){const me=++sr;st.sel=sel;st.swap=null;mark();hash(sel.i,1);
+ try{const ws=await orig(sel.i);if(me!==sr)return;const w=ws[sel.k-1];
+ if(!w){put(`<div class="ref"><span>${rn(sel.i)}</span>${close}</div><p class="here">“${E(sel.t||'')}”</p><p>No single original word is matched to this one. Translators often add small words so the English reads properly, or this one just couldn't be matched.</p><section><h3>Every original word in this verse</h3>${inter(ws)}</section>`);return}
+ put(`<div class="ref"><span>${rn(sel.i)}</span>${close}</div><span class="big" lang="${lang(w.s)}">${E(w.t)}</span><p class="small">Looking it up…</p>`);
+ const[L,mo]=await Promise.all([lex(w.s),morph()]);if(me!==sr)return;
+ const cut=t=>t.replace(/׃?\s*[ספ׆]?\s*$/,m=>/[׃׆\s]/.test(m)?'':m).replace(/[,.;:·;׃׀־]+$/,'');const he=w.s[0]==='H',ar=he&&w.m[0]==='A';const gp=w.g.split('/'),mp=w.m.split(/[\/\\]/);
+ const dm=c=>mo[c]||mo[w.m[0]+c]||'';const cap=s=>s?s[0].toUpperCase()+s.slice(1):'';
+ const gram=he?'':w.m.split(' + ').map(dm).filter(Boolean).join(' + ');
+ const pieces=he?w.tp.map((t,i)=>`<span lang="he">${E(t)}</span><span>${E(gl(gp[i]||''))} <span class="small">${E(dm(mp[i]||''))}</span></span>`).join(''):'';
+ const ent=L[7],mine=ent.find(e=>e[0]===w.s)||ent[0],oth=ent.filter(e=>e!==mine);
+ const mx=L[8][0]?L[8][0][1]:1,occ=L[10]?L[10].split(','):[];
+ const Hb=L[8].map((r,x)=>`<button class="r" data-a="ren" data-x="${x}" style="--p:${(r[1]/mx*100).toFixed(1)}%"><span>${E(r[0])}</span><span>${r[1].toLocaleString()}</span></button>`).join('');
+ const note=status(w);
+ put(`<div class="ref"><span>${rn(sel.i)}${sel.t?` · “${E(sel.t)}”`:''}</span>${close}</div>
+ <span class="big" lang="${lang(w.s)}">${E(cut(w.t))}</span><p class="tr">${E(w.r)}</p><p class="here">Here: ${E(cut(gl(w.g)))}</p>
+ ${gram?`<p class="small">${E(cap(gram))}</p>`:''}${note?`<p class="note">${note}</p>`:''}
+ ${he&&w.tp.length>1?`<section><h3>The word in pieces</h3><div class="pc">${pieces}</div></section>`:he?`<p class="small">${E(cap(dm(w.m)))}</p>`:''}
+ <section><h3>What it can mean</h3><p style="margin-bottom:8px"><span lang="${lang(w.s)}" style="font-size:24px;color:var(--gold)">${E(L[1])}</span> <i>${E(L[2])}</i> <span class="small">${ar?'Aramaic':he?'Hebrew':'Greek'}, Strong's ${E(base(w.s))}</span></p>
+ ${he&&mine?DEF(mine):''}${L[5]?`<p${he?' style="margin-top:10px"':''}>${he?"<b>Strong's (1890):</b> ":''}${E(L[5])}</p>`:mine&&!he?`<p>${E(mine[3])}</p>`:''}${L[4]?`<p class="small">Root: ${E(L[4])}</p>`:''}
+ ${!he&&mine?`<details class="alt"><summary>Full scholarly entry</summary>${DEF(mine)}</details>`:''}${oth.length?`<details class="alt"><summary>${oth.length} more sense${oth.length>1?'s':''} or name${oth.length>1?'s':''} filed under this word</summary>${oth.slice(0,30).map(e=>`<p><b>${E(e[3])}</b></p>`).join('')}</details>`:''}</section>
+ <section><h3>How translators have put it across the Bible</h3>${Hb?`<p class="small" style="margin-bottom:8px">Counts across up to 21 translations. Pick one to try it in this verse.</p><div id="try"></div>${Hb}`:'<p class="small">Not enough matches to count.</p>'}</section>
+ <section><h3>This verse in other translations</h3><div id="cmp"><p class="small">Loading…</p></div></section>
+ <section><h3>Used in ${occ.length.toLocaleString()} verse${occ.length===1?'':'s'}</h3><div class="chips" id="occ"></div></section>
+ <section><h3>Every original word in this verse</h3>${inter(ws,sel.k)}</section>`);
+ panel={L,w,occ:(()=>{let p=0;return occ.map(x=>p+=parseInt(x,36))})(),n:0,i:sel.i,k:sel.k};moreOcc();compare(CORE,sel.i,sel.k,me)
+ }catch(e){if(me===sr)put(`<div class="ref"><span>${rn(sel.i)}</span>${close}</div><p>That word didn't load. Check your connection and click it again.</p>`)}}
+let panel=null;
+function moreOcc(){const o=$('occ');if(!o||!panel)return;o.querySelector('[data-a=occ]')?.remove();const s=panel.occ.slice(panel.n,panel.n+24);panel.n+=24;o.insertAdjacentHTML('beforeend',s.map(i=>`<button data-go="${i}" data-s="${E(base(panel.w.s))}">${rn(i)}</button>`).join('')+(panel.n<panel.occ.length?`<button data-a="occ">Show more</button>`:''))}
+const inter=(ws,k)=>`<div class="il"${ws[0]&&ws[0].s[0]==='H'?' dir="rtl"':''}>${ws.map((w,x)=>`<button data-k="${x+1}" class="${/^[Kk]/.test(w.k)&&w.s[0]==='G'?'k':''}" ${x+1===k?'aria-current="true" style="border-color:var(--gold)"':''}><span lang="${lang(w.s)}">${E(w.t)}</span><i dir="ltr">${E(w.r)}</i><span dir="ltr">${E(gl(w.g))}</span></button>`).join('')}</div>${ws.some(w=>/^[Kk]/.test(w.k)&&w.s[0]==='G')?'<p class="small">Dashed boxes are only in the later traditional text.</p>':''}`;
+async function compare(list,i,k,me){const c=$('cmp');if(!c)return;let d=0;const b=refOf(i)[0],L=list.filter(v=>tfHas(v,b));const out=await Promise.all(L.map(v=>verse(v,i).then(r=>{d++;if(me===sr&&$('cmp'))$('cmp').innerHTML=`<p class="small">Loading ${d} of ${L.length}…</p>`;return[v,r]}).catch(()=>[v,null])));
+ if(me!==sr||!$('cmp'))return;$('cmp').innerHTML=out.filter(x=>x[1]).map(([v,r])=>{let j=0;const t=E('').concat(r[1]).split('');let p=0,o='';for(const m of r[1].matchAll(TOK)){o+=E(r[1].slice(p,m.index));const hit=k&&A.indexOf(r[2][j]||'0')===k;o+=hit?`<mark>${E(m[0])}</mark>`:E(m[0]);p=m.index+m[0].length;j++}o+=E(r[1].slice(p));return`<div class="cmp"><b>${E(VN[v][1])}${VN[v][2]?', '+VN[v][2]:''}</b><p>${o}</p></div>`}).join('')+(list!==ALL?`<button data-a="all">Show all ${ALL.filter(v=>tfHas(v,b)).length} translations</button><p class="small" style="margin-top:6px">This is a bigger download, about 0.5 MB each the first time.</p>`:'')}
+const tfHas=(v,b)=>M.have[v].includes(partOf(b));
+async function whole(i){const me=++sr;st.sel={i,k:null};mark();hash(i,1);put(`<div class="ref"><span>${rn(i)}</span>${close}</div><p class="small">Loading…</p>`);
+ try{const ws=await orig(i);if(me!==sr)return;const h=ws[0].s[0]==='H';panel={i,k:null,ws};
+ put(`<div class="ref"><span>${rn(i)}</span>${close}</div><p lang="${h?'he':'grc'}" style="font-size:27px;line-height:1.7;color:var(--gold);margin-top:6px">${ws.map(w=>E(w.t)).join(' ').replace(/־ /g,'־')}</p>
+ <div class="acts"><button data-a="copy">Copy original</button><button data-a="copyg">Copy word for word</button></div>
+ <section><h3>Word for word, in the original order</h3><p style="font:19px/1.55 var(--read)">${ws.map(w=>E(gl(w.g))).join(' · ')}</p></section>
+ <section><h3>${h?'Read these right to left':'Each word'}. Click one for its meanings</h3>${inter(ws)}</section>
+ <section><h3>This verse in other translations</h3><div id="cmp"></div></section>`);compare(CORE,i,null,me)}catch(e){if(me===sr)put(`<div class="ref"><span>${rn(i)}</span>${close}</div><p>That verse didn't load. Check your connection and try again.</p>`)}}
+function trySwap(x){const r=panel.L[8][x],v=$('v'+panel.i);show0();const T=$('try');
+ if(v){const e=[...v.querySelectorAll('.w')].filter(e=>+e.dataset.k===panel.k&&e.dataset.v===st.ver);if(e.length){const main=e.reduce((a,b)=>b.textContent.length>=a.textContent.length?b:a);st.swap=[main,main.textContent];main.textContent=r[0];main.classList.add('sw')}}
+ T.innerHTML=`<p style="margin:0 0 6px">${st.swap?`Swapped into the verse on the page. It's only a try-out, so the grammar may not fit.`:`This translation has no matched word to swap.`} You'll find “${E(r[0])}” in:</p><div class="chips">${r[2].map(i=>`<button data-go="${i}" data-s="${E(base(panel.w.s))}">${rn(i)}</button>`).join('')}${st.swap?'<button data-a="undo">Put it back</button>':''}</div><br>`;T.scrollIntoView({block:'nearest'})}
+function show0(){if(st.swap){const[e,t]=st.swap;e.textContent=t;e.classList.remove('sw');st.swap=null}}
+async function goTo(i,s){const[b,c]=refOf(i);st.b=b;st.c=c;st.sel=null;await show(i);if(!s)return whole(i);const ws=await orig(i),k=ws.findIndex(w=>base(w.s)===s)+1;if(!k)return whole(i);const e=document.querySelector(`#v${i} .w[data-k="${k}"]`);word({i,k,j:null,v:st.ver,t:e?[...document.querySelectorAll(`#v${i} .w[data-k="${k}"][data-v="${st.ver}"]`)].map(x=>x.textContent).join(' '):''})}
+const pick=e=>word({i:+e.dataset.i,j:+e.dataset.j,k:+e.dataset.k,v:e.dataset.v,t:e.dataset.k==='0'?e.textContent:[...document.querySelectorAll(`#v${e.dataset.i} .w[data-k="${e.dataset.k}"][data-v="${e.dataset.v}"]`)].map(x=>x.textContent).join(' ')});
+
+// Search
+const NM=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+function parseRef(q){const m=q.trim().match(/^(.*?[a-z])\.?\s*(\d+)?(?:\s*[:.\s]\s*(\d+))?(?:\s*[-–]\s*\d+)?$/i);if(!m)return null;const n=NM(m[1]);const al={psalm:18,ps:18,jn:42,mt:39,mk:40,lk:41,songofsongs:21,revelations:65,phil:49,phlm:56,ezek:25};let b=al[n];if(b==null)b=BK.findIndex(x=>NM(x)===n);if(b<0)b=SH.indexOf(n);if(b<0&&n.length>2&&m[2])b=BK.findIndex(x=>NM(x).startsWith(n));if(b<0||(!m[2]&&NM(BK[b])!==n&&b!==18))return null;const c=Math.min((m[2]||1)-1,M.vc[b].length-1);if(c<0)return null;return[b,c,m[3]?Math.min(m[3]-1,M.vc[b][c]-1):null]}
+let hits=[],hn=0,rx;
+async function search(q){q=q.trim();if(!q)return;const sn=q.match(/^([hg])0*(\d{1,4})$/i),bare=/^(mark|job|acts|numbers|judges|ruth|john|james|jude|luke)$/i.test(q)?null:parseRef(q);
+ if(sn){try{const id=sn[1].toUpperCase()+sn[2].padStart(4,'0'),L=await lex(id);if(L&&L[10]){return goTo(parseInt(L[10].split(',')[0],36),id)}}catch(e){}$('read').innerHTML=`<p class="msg">No word with the number ${E(q)}.</p>`;return}
+ if(bare){const[b,c,v]=bare;st.b=b;st.c=c;st.sel=null;await show(v==null?null:S0[b][c]+v);if(v!=null)whole(S0[b][c]+v);else hash(S0[b][c]);return}
+ const me=++run,ver=st.ver,ps=M.have[ver],fs=ps.map(p=>file(fn(ver)+p)),R=$('read');
+ R.innerHTML=`<div class="top"><h2>“${E(q)}”</h2></div><p class="msg" id="sp">Reading the whole ${E(VN[ver][1])}…</p><div class="bar"><i id="sb" style="width:0"></i></div>`;$('main').scrollTop=0;
+ let d=0;await Promise.all(fs.map(f=>f.need(-1).then(()=>{d++;const b=$('sb');if(b)b.style.width=d/fs.length*100+'%'})));if(me!==run)return;
+ const words=q.replace(/^["“]|["”]$/g,'').trim().split(/\s+/).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));rx=new RegExp('(?<![A-Za-z])'+words.join('[^A-Za-z0-9]+')+'(?![A-Za-z])','gi');
+ hits=[];fs.forEach(f=>f.m.forEach(r=>{rx.lastIndex=0;if(rx.test(r[1]))hits.push(r)}));hits.sort((a,b)=>a[0]-b[0]);hn=0;
+ R.innerHTML=`<div class="top"><h2>“${E(q)}”</h2><button data-a="back">Back to reading</button></div><p class="sub">${hits.length.toLocaleString()} verse${hits.length===1?'':'s'} in the ${E(VN[ver][1])}.${hits.length?'':' Try another spelling or translation.'}</p><div id="hl"></div>`;moreHits()}
+function moreHits(){const h=$('hl');h.querySelector('.more')?.remove();const s=hits.slice(hn,hn+50);hn+=50;h.insertAdjacentHTML('beforeend',s.map(r=>{let o='',p=0;for(const m of r[1].matchAll(rx)){o+=E(r[1].slice(p,m.index))+'<mark>'+E(m[0])+'</mark>';p=m.index+m[0].length}return`<button class="res" data-go="${r[0]}"><b>${rn(r[0])}</b>${o+E(r[1].slice(p))}</button>`}).join('')+(hn<hits.length?`<button class="more" data-a="hits">Show 50 more</button>`:''))}
+
+const step=d=>{let{b,c}=st;c+=d;if(c<0){b=(b+65)%66;c=M.vc[b].length-1}else if(c>=M.vc[b].length){b=(b+1)%66;c=0}st.b=b;st.c=c;st.sel=null;hash(S0[b][c]);show(null)};
+const copy=async(t,e)=>{try{await navigator.clipboard.writeText(t);e.textContent='Copied'}catch(x){e.textContent="Couldn't copy"}};
+document.addEventListener('click',ev=>{const t=ev.target.closest('button,.w');if(!t)return;const D=t.dataset;
+ if(t.classList.contains('w'))return pick(t);if(D.n)return whole(+D.n);if(D.go)return goTo(+D.go,D.s);if(D.k&&side.contains(t)){const i=st.sel.i,k=+D.k;return word({i,k,j:null,v:st.ver,t:[...document.querySelectorAll(`#v${i} .w[data-k="${k}"][data-v="${st.ver}"]`)].map(x=>x.textContent).join(' ')})}
+ ({prev:()=>step(-1),next:()=>step(1),less:()=>{st.fs=Math.max(16,st.fs-2);sz()},plus:()=>{st.fs=Math.min(32,st.fs+2);sz()},close:()=>{side.classList.add('off')},occ:moreOcc,ren:()=>trySwap(+D.x),undo:()=>{show0();$('try').innerHTML=''},all:()=>compare(ALL,panel.i,panel.k,sr),hits:moreHits,back:()=>show(st.sel?st.sel.i:null),retry:()=>show(),copy:()=>copy(rn(panel.i)+'\n'+panel.ws.map(w=>w.t).join(' '),t),copyg:()=>copy(rn(panel.i)+'\n'+panel.ws.map(w=>gl(w.g)).join(' · '),t)})[D.a]?.()});
+const sz=()=>{document.documentElement.style.setProperty('--fs',st.fs+'px');save()};
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey||!st.sel)return;const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const W=[...document.querySelectorAll(`.w[data-v="${st.ver}"]`)];let x=W.findIndex(w=>w.classList.contains('cur'));if(x<0)x=W.findIndex(w=>w.classList.contains('hl'));if(x<0)return;const n=W[x+d];if(n){e.preventDefault();pick(n);n.scrollIntoView({block:'nearest'})}});
+$('book').innerHTML=`<optgroup label="Old Testament">${BK.map((b,i)=>(i===39?'</optgroup><optgroup label="New Testament">':'')+`<option value="${i}">${b}</option>`).join('')}</optgroup>`;
+const cov=v=>{const[o,n]=M.n[v];return o<9?', NT':n<9?', OT':o<22000||n<7500?', part':''};
+const opts=VG.map(g=>`<optgroup label="${g[0]}">${g[1].map(v=>`<option value="${v[0]}">${E(v[1])}${v[2]||cov(v[0])?` (${v[2]}${v[2]?cov(v[0]):cov(v[0]).slice(2)})`:''}</option>`).join('')}</optgroup>`).join('');
+$('ver').innerHTML=opts;$('ver2').innerHTML='<option value="">Add a second one…</option>'+opts;
+$('book').onchange=e=>{st.b=+e.target.value;st.c=0;st.sel=null;hash(S0[st.b][0]);show(null)};$('chap').onchange=e=>{st.c=+e.target.value;st.sel=null;hash(S0[st.b][st.c]);show(null)};
+const vch=()=>{const i=st.sel&&st.sel.i;st.swap=null;show(i==null?undefined:i)};
+$('ver').onchange=e=>{st.ver=e.target.value;vch()};$('ver2').onchange=e=>{st.ver2=e.target.value;vch()};
+$('sf').onsubmit=e=>{e.preventDefault();search($('q').value)};
+function route(){const m=location.hash.match(/^#([1-3]?[a-z]+)-(\d+)(?:-(\d+))?$/),b=m?SH.indexOf(m[1]):-1;if(b<0||!M.vc[b][m[2]-1])return false;st.b=b;st.c=m[2]-1;const v=m[3]&&m[3]<=M.vc[b][st.c]?S0[b][st.c]+ +m[3]-1:null;st.sel=null;show(v).then(()=>v!=null&&whole(v));return true}
+addEventListener('hashchange',route);
+async function start(d){const h=window.claude?.hot;h?.snapshot(()=>({q:$('q').value,sel:st.sel}));if(d&&d.q)$('q').value=d.q;
+ if(d&&d.sel){const s=d.sel,[b,c]=refOf(s.i);st.b=b;st.c=c;st.sel=s;await show(s.i);return s.k==null?whole(s.i):word(s)}
+ if(route())return;await show(null);
+ if(st.b===42&&st.c===0){const e=[...document.querySelectorAll('.w')].find(w=>w.textContent==='Word'||w.textContent==='word');if(e)pick(e)}else if(innerWidth<900)side.classList.add('off')}
+const hh=window.claude?.hot;hh?.ready?hh.ready(start):start(hh?.data);
+}
+</script></body></html>
